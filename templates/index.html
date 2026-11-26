@@ -1,0 +1,55 @@
+
+<!-- RAW MATERIAL INVENTORY -->
+
+<h2>Raw Material Inventory</h2>
+
+<h3>Add New Material</h3>
+
+<form method="POST">
+
+    <input type="hidden" name="form_type" value="material">
+
+    <input type="text"
+           name="material_name"
+           placeholder="Material Name"
+           required>
+
+    <input type="number"
+           name="quantity"
+           placeholder="Quantity"
+           step="0.01"
+           min="0"
+           required>
+
+    <select name="unit" required>
+        <option value="">Select Unit</option>
+        <option value="kg">Kilogram</option>
+        <option value="litre">Litre</option>
+        <option value="pieces">Pieces</option>
+    </select>
+
+    <button type="submit">Add Material</button>
+
+</form>
+
+<h3>Available Raw Materials</h3>
+
+<table border="1">
+
+    <tr>
+        <th>ID</th>
+        <th>Material Name</th>
+        <th>Quantity</th>
+        <th>Unit</th>
+    </tr>
+
+    {% for material in materials %}
+    <tr>
+        <td>{{ material.id }}</td>
+        <td>{{ material.name }}</td>
+        <td>{{ material.quantity }}</td>
+        <td>{{ material.unit }}</td>
+    </tr>
+    {% endfor %}
+
+</table>

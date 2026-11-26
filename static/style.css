@@ -1,0 +1,25 @@
+body {
+    font-family: Arial, sans-serif;
+    backround-color: #f4f6f9
+    margin: 0;
+    padding: 30px;
+}
+
+h1 {
+    backround-color: #17365d;
+    color:white;
+    padding: 25px;
+    text-align: center;
+}
+
+h2, h3 {
+    color: #17365d;
+}
+
+p {
+    font-size: 17px;
+}
+
+li {
+    margin: 10px;
+}
