@@ -1,55 +1,535 @@
 
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Order-to-Audit System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #17365d;
+        }
+
+        h2 {
+            color: #17365d;
+            border-bottom: 2px solid #17365d;
+            padding-bottom: 8px;
+        }
+
+        .section {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            border-radius: 8px;
+            max-width: 1000px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        input, select {
+            padding: 10px;
+            margin: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 16px;
+            background: #17365d;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 3px;
+        }
+
+        button:hover {
+            background: #285b91;
+        }
+
+        .reject-button {
+            background: #b52b2b;
+        }
+
+        .reject-button:hover {
+            background: #8f1d1d;
+        }
+
+        .dispatch-button {
+            background: #187744;
+        }
+
+        .dispatch-button:hover {
+            background: #105b33;
+        }
+
+        .audit-button {
+            display: inline-block;
+            background: #17365d;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 10px;
+        }
+
+        .audit-button:hover {
+            background: #285b91;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background: #17365d;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+
+        .form-row {
+            margin-bottom: 15px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        @media (max-width: 600px) {
+            input, select {
+                width: 90%;
+            }
+
+            .section {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Order-to-Audit System</h1>
+
+<p style="text-align:center;">
+    Small Food Manufacturer Management Dashboard
+</p>
+
+<!-- MONTHLY AUDIT, PURCHASE AND PAYMENT BUTTONS -->
+
+<div style="text-align:center;">
+
+    <a href="{{ url_for('monthly_audit_page') }}"
+       class="audit-button">
+        Monthly Audit Report
+    </a>
+
+    <a href="{{ url_for('purchase_management') }}"
+       class="audit-button">
+        Purchase Management
+    </a>
+
+    <a href="{{ url_for('payments') }}"
+       class="audit-button">
+        Payment Management
+    </a>
+
+    <a href="{{ url_for('payment_history') }}"
+       class="audit-button">
+        Payment History
+    </a>
+
+</div>
+
+
+<!-- PRODUCT INVENTORY -->
+
+<div class="section">
+
+    <h2>Product Inventory</h2>
+
+    <h3>Add New Product</h3>
+
+    <form method="POST" action="{{ url_for('home') }}">
+
+        <input type="hidden" name="form_type" value="product">
+
+        <div class="form-row">
+
+            <input type="text" name="name"
+                   placeholder="Product Name" required>
+
+            <input type="number" name="price"
+                   placeholder="Price" min="0"
+                   step="0.01" required>
+
+            <input type="number" name="stock"
+                   placeholder="Available Stock" min="0" required>
+
+        </div>
+
+        <button type="submit">Add Product</button>
+
+    </form>
+
+    <h3>Available Products</h3>
+
+    <div class="table-container">
+
+        <table>
+
+            <tr>
+                <th>ID</th>
+                <th>Product Name</th>
+                <th>Price</th>
+                <th>Available Stock</th>
+            </tr>
+
+            {% for product in products %}
+
+            <tr>
+                <td>{{ product.id }}</td>
+                <td>{{ product.name }}</td>
+                <td>₹{{ "%.2f"|format(product.price) }}</td>
+                <td>{{ product.stock }}</td>
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="4">No products available.</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- CUSTOMER MANAGEMENT -->
+
+<div class="section">
+
+    <h2>Customer Management</h2>
+
+    <h3>Add New Customer</h3>
+
+    <form method="POST" action="{{ url_for('home') }}">
+
+        <input type="hidden" name="form_type" value="customer">
+
+        <div class="form-row">
+
+            <input type="text" name="customer_name"
+                   placeholder="Customer Name" required>
+
+            <input type="text" name="state"
+                   placeholder="State" required>
+
+        </div>
+
+        <button type="submit">Add Customer</button>
+
+    </form>
+
+    <h3>Available Customers</h3>
+
+    <div class="table-container">
+
+        <table>
+
+            <tr>
+                <th>ID</th>
+                <th>Customer Name</th>
+                <th>State</th>
+            </tr>
+
+            {% for customer in customers %}
+
+            <tr>
+                <td>{{ customer.id }}</td>
+                <td>{{ customer.name }}</td>
+                <td>{{ customer.address }}</td>
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="3">No customers available.</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+
 <!-- RAW MATERIAL INVENTORY -->
 
-<h2>Raw Material Inventory</h2>
+<div class="section">
 
-<h3>Add New Material</h3>
+    <h2>Raw Material Inventory</h2>
 
-<form method="POST">
+    <h3>Add New Raw Material</h3>
 
-    <input type="hidden" name="form_type" value="material">
+    <form method="POST" action="{{ url_for('home') }}">
 
-    <input type="text"
-           name="material_name"
-           placeholder="Material Name"
-           required>
+        <input type="hidden" name="form_type" value="material">
 
-    <input type="number"
-           name="quantity"
-           placeholder="Quantity"
-           step="0.01"
-           min="0"
-           required>
+        <div class="form-row">
 
-    <select name="unit" required>
-        <option value="">Select Unit</option>
-        <option value="kg">Kilogram</option>
-        <option value="litre">Litre</option>
-        <option value="pieces">Pieces</option>
-    </select>
+            <input type="text" name="material_name"
+                   placeholder="Material Name" required>
 
-    <button type="submit">Add Material</button>
+            <input type="number" name="quantity"
+                   placeholder="Quantity" min="0"
+                   step="0.01" required>
 
-</form>
+            <input type="text" name="unit"
+                   placeholder="Unit (kg, litre, pieces)" required>
 
-<h3>Available Raw Materials</h3>
+        </div>
 
-<table border="1">
+        <button type="submit">Add Material</button>
 
-    <tr>
-        <th>ID</th>
-        <th>Material Name</th>
-        <th>Quantity</th>
-        <th>Unit</th>
-    </tr>
+    </form>
 
-    {% for material in materials %}
-    <tr>
-        <td>{{ material.id }}</td>
-        <td>{{ material.name }}</td>
-        <td>{{ material.quantity }}</td>
-        <td>{{ material.unit }}</td>
-    </tr>
-    {% endfor %}
+    <h3>Available Raw Materials</h3>
 
-</table>
+    <div class="table-container">
+
+        <table>
+
+            <tr>
+                <th>ID</th>
+                <th>Material Name</th>
+                <th>Quantity</th>
+                <th>Unit</th>
+            </tr>
+
+            {% for material in materials %}
+
+            <tr>
+                <td>{{ material.id }}</td>
+                <td>{{ material.name }}</td>
+                <td>{{ material.quantity }}</td>
+                <td>{{ material.unit }}</td>
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="4">No raw materials available.</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- SALES ORDER MANAGEMENT -->
+
+<div class="section">
+
+    <h2>Sales Order Management</h2>
+
+    <h3>Create New Sales Order</h3>
+
+    <form method="POST" action="{{ url_for('home') }}">
+
+        <input type="hidden" name="form_type" value="order">
+
+        <div class="form-row">
+
+            <input type="text" name="salesman_name"
+                   placeholder="Salesman Name" required>
+
+        </div>
+
+        <div class="form-row">
+
+            <label>Select Customer:</label>
+
+            <select name="customer_id" required>
+
+                <option value="">Choose Customer</option>
+
+                {% for customer in customers %}
+
+                <option value="{{ customer.id }}">
+                    {{ customer.name }} - {{ customer.address }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <div class="form-row">
+
+            <label>Select Product:</label>
+
+            <select name="product_id" required>
+
+                <option value="">Choose Product</option>
+
+                {% for product in products %}
+
+                <option value="{{ product.id }}">
+                    {{ product.name }} - ₹{{ product.price }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <div class="form-row">
+
+            <input type="number" name="order_quantity"
+                   placeholder="Order Quantity" min="1" required>
+
+        </div>
+
+        <button type="submit">Place Order</button>
+
+    </form>
+
+
+    <!-- SALES ORDER RECORDS -->
+
+    <h3>Sales Order Records</h3>
+
+    <div class="table-container">
+
+        <table>
+
+            <tr>
+                <th>Order ID</th>
+                <th>Salesman</th>
+                <th>Customer</th>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Unit Price</th>
+                <th>Total Amount</th>
+                <th>Status</th>
+                <th>Order Date</th>
+                <th>Action</th>
+            </tr>
+
+            {% for order in orders %}
+
+            <tr>
+
+                <td>{{ order.id }}</td>
+                <td>{{ order.salesman_name }}</td>
+                <td>{{ order.customer_name }}</td>
+                <td>{{ order.product_name }}</td>
+                <td>{{ order.quantity }}</td>
+                <td>₹{{ order.unit_price or 0 }}</td>
+                <td>₹{{ order.total_amount or 0 }}</td>
+                <td>{{ order.status }}</td>
+                <td>{{ order.order_date or "-" }}</td>
+
+                <td>
+
+                    {% if order.status == 'Pending' %}
+
+                    <form action="{{ url_for('update_order_status') }}"
+                          method="POST">
+
+                        <input type="hidden" name="order_id"
+                               value="{{ order.id }}">
+
+                        <button type="submit" name="action"
+                                value="Approved">
+                            Approve
+                        </button>
+
+                        <button type="submit" name="action"
+                                value="Rejected"
+                                class="reject-button">
+                            Reject
+                        </button>
+
+                    </form>
+
+                    {% elif order.status == 'Approved' %}
+
+                    <form action="{{ url_for('generate_invoice', order_id=order.id) }}"
+                          method="POST">
+
+                        <button type="submit">
+                            Generate Invoice
+                        </button>
+
+                    </form>
+
+                    <form action="{{ url_for('dispatch_order', order_id=order.id) }}"
+                          method="POST"
+                          onsubmit="return confirm('Are you sure you want to dispatch this order? Stock will be deducted.');">
+
+                        <button type="submit" class="dispatch-button">
+                            Dispatch Order
+                        </button>
+
+                    </form>
+
+                    {% else %}
+
+                    {{ order.status }}
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="10">No sales orders available.</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

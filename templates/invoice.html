@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GST Invoice</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 20px;
+        }
+
+        .invoice {
+            max-width: 750px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border: 1px solid #ddd;
+            box-sizing: border-box;
+        }
+
+        h1, h2 {
+            color: #17365d;
+        }
+
+        .details {
+            margin: 20px 0;
+            line-height: 1.8;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #17365d;
+            color: white;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .total {
+            text-align: right;
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        button {
+            background: #17365d;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        @media print {
+            @page {
+                size: A4;
+                margin: 15mm;
+            }
+
+            body {
+                background: white !important;
+                padding: 0;
+                margin: 0;
+            }
+
+            .invoice {
+                width: 100%;
+                max-width: none;
+                margin: 0;
+                padding: 10px;
+                border: none;
+            }
+
+            button {
+                display: none !important;
+            }
+
+            table, tr, .details, .total {
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="invoice">
+
+    <h1>GST TAX INVOICE</h1>
+    <h2>Small Food Manufacturer</h2>
+
+    <div class="details">
+        <strong>Invoice Number:</strong> {{ invoice.invoice_number }}<br>
+        <strong>Invoice Date:</strong> {{ invoice.invoice_date }}<br>
+        <strong>Order ID:</strong> {{ order.id }}<br>
+        <strong>Customer:</strong> {{ order.customer_name }}<br>
+    </div>
+
+    <table>
+        <tr>
+            <th>Description</th>
+            <th>Quantity</th>
+            <th>Unit Price</th>
+            <th>Amount</th>
+        </tr>
+
+        <tr>
+            <td>{{ order.product_name }}</td>
+            <td>{{ order.quantity }}</td>
+            <td>₹{{ "%.2f"|format(order.unit_price) }}</td>
+            <td>₹{{ "%.2f"|format(invoice.taxable_amount) }}</td>
+        </tr>
+    </table>
+
+    <table>
+        <tr>
+            <td>Taxable Amount</td>
+            <td>₹{{ "%.2f"|format(invoice.taxable_amount) }}</td>
+        </tr>
+        <tr>
+            <td>CGST</td>
+            <td>₹{{ "%.2f"|format(invoice.cgst) }}</td>
+        </tr>
+        <tr>
+            <td>SGST</td>
+            <td>₹{{ "%.2f"|format(invoice.sgst) }}</td>
+        </tr>
+        <tr>
+            <td>IGST</td>
+            <td>₹{{ "%.2f"|format(invoice.igst) }}</td>
+        </tr>
+    </table>
+
+    <div class="total">
+        Grand Total: ₹{{ "%.2f"|format(invoice.grand_total) }}
+    </div>
+
+    <br>
+    <button onclick="window.print()">Print Invoice</button>
+    <button onclick="window.location.href='/'">Back to Dashboard</button>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purchase Management</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        h1, h2 {
+            color: #263859;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 22px;
+            background: #263859;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #405b87;
+        }
+
+        .total-box {
+            margin-top: 18px;
+            padding: 15px;
+            background: #eaf2f8;
+            color: #263859;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #263859;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #263859;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Purchase Management</h1>
+
+    <h2>Add New Purchase</h2>
+
+    <form method="POST"
+          action="{{ url_for('purchase_management') }}">
+
+        <label for="material_name">Select Raw Material:</label>
+
+        <select id="material_name"
+                name="material_name"
+                required>
+
+            <option value="">Choose Material</option>
+
+            {% for material in materials %}
+                <option value="{{ material['name'] }}">
+                    {{ material['name'] }} ({{ material['unit'] }})
+                </option>
+            {% endfor %}
+
+        </select>
+
+        <label for="quantity">Purchased Quantity:</label>
+
+        <input type="number"
+               id="quantity"
+               name="quantity"
+               step="0.01"
+               min="0.01"
+               placeholder="Enter Quantity"
+               required>
+
+        <label for="unit_price">Price per Unit (₹):</label>
+
+        <input type="number"
+               id="unit_price"
+               name="unit_price"
+               step="0.01"
+               min="0"
+               placeholder="Enter Price"
+               required>
+
+        <div class="total-box">
+            Total Amount: ₹<span id="total">0.00</span>
+        </div>
+
+        <button type="submit">Add Purchase</button>
+
+    </form>
+
+    <h2>Purchase Records</h2>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Material</th>
+                    <th>Quantity</th>
+                    <th>Unit Price</th>
+                    <th>Total Amount</th>
+                    <th>Purchase Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for purchase in purchases %}
+
+                <tr>
+                    <td>{{ purchase['id'] }}</td>
+                    <td>{{ purchase['material_name'] }}</td>
+                    <td>{{ purchase['quantity'] }}</td>
+                    <td>₹{{ "%.2f"|format(purchase['unit_price']) }}</td>
+                    <td>₹{{ "%.2f"|format(purchase['total_amount']) }}</td>
+                    <td>{{ purchase['purchase_date'] or 'Undated' }}</td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="6">
+                        No purchase records available.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <a href="{{ url_for('home') }}" class="back-button">
+        Back to Dashboard
+    </a>
+
+</div>
+
+<script>
+    const quantityInput = document.getElementById("quantity");
+    const priceInput = document.getElementById("unit_price");
+    const totalDisplay = document.getElementById("total");
+
+    function calculateTotal() {
+        const quantity = parseFloat(quantityInput.value) || 0;
+        const price = parseFloat(priceInput.value) || 0;
+
+        const total = quantity * price;
+
+        totalDisplay.textContent = total.toFixed(2);
+    }
+
+    quantityInput.addEventListener("input", calculateTotal);
+    priceInput.addEventListener("input", calculateTotal);
+</script>
+
+</body>
+</html>

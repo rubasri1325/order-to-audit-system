@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Management</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background: #f4f6f9;
+        }
+
+        h1 {
+            color: #263b5e;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #263b5e;
+            color: white;
+        }
+
+        input, select {
+            padding: 8px;
+            margin: 4px;
+        }
+
+        button {
+            padding: 9px 14px;
+            background: #263b5e;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        a {
+            color: #263b5e;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Payment Management</h1>
+
+    <p>View invoices and record customer payments.</p>
+
+    <p><a href="/">← Back to Dashboard</a></p>
+
+    <p><a href="/payment_history">View Payment History →</a></p>
+
+    <table>
+        <tr>
+            <th>Invoice Number</th>
+            <th>Customer</th>
+            <th>Invoice Amount</th>
+            <th>Paid Amount</th>
+            <th>Outstanding Balance</th>
+            <th>Record Payment</th>
+        </tr>
+
+        {% for invoice in invoices %}
+        <tr>
+            <td>{{ invoice.invoice_number }}</td>
+            <td>{{ invoice.customer_name }}</td>
+            <td>₹{{ "%.2f"|format(invoice.grand_total) }}</td>
+            <td>₹{{ "%.2f"|format(invoice.paid_amount) }}</td>
+            <td>₹{{ "%.2f"|format(invoice.outstanding) }}</td>
+            <td>
+                {% if invoice.outstanding > 0 %}
+                <form action="/record_payment/{{ invoice.order_id }}" method="POST">
+                    <input type="number" name="amount"
+                           min="0.01" max="{{ invoice.outstanding }}"
+                           step="0.01" placeholder="Amount" required>
+
+                    <select name="payment_method" required>
+                        <option value="">Select Method</option>
+                        <option value="Cash">Cash</option>
+                        <option value="UPI">UPI</option>
+                        <option value="Bank Transfer">Bank Transfer</option>
+                        <option value="Cheque">Cheque</option>
+                    </select>
+
+                    <button type="submit">Save Payment</button>
+                </form>
+                {% else %}
+                    Fully Paid
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>

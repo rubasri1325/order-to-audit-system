@@ -1,27 +1,32 @@
 
-import sqlite3
+import app
 
-connection = sqlite3.connect("database.db")
-cursor = connection.cursor()
+connection = app.get_database_connection()
 
-stock = cursor.execute("""
-    SELECT stock FROM products
-    WHERE name = 'Murukku'
-""").fetchone()[0]
+try:
+    cursor = connection.cursor()
 
-distributor_order = cursor.execute("""
-    SELECT SUM(quantity)
-    FROM orders
-    WHERE customer_name = 'Distributor B'
-    AND status = 'Pending'
-""").fetchone()[0] or 0
+    # Check finished product stock
+    print("CURRENT FINISHED PRODUCT STOCK:")
 
-shortage = max(0, distributor_order - stock)
+    products = cursor.execute("""
+        SELECT name, stock
+        FROM products
+    """).fetchall()
 
-print("STOCK AVAILABILITY REPORT")
-print("-------------------------")
-print("Current Finished Stock:", stock)
-print("Distributor B Order:", distributor_order)
-print("Shortage:", shortage)
+    for row in products:
+        print(dict(row))
 
-connection.close()
+    # Check raw material stock
+    print("\nCURRENT RAW MATERIAL STOCK:")
+
+    materials = cursor.execute("""
+        SELECT name, quantity, unit
+        FROM raw_materials
+    """).fetchall()
+
+    for row in materials:
+        print(dict(row))
+
+finally:
+    connection.close()

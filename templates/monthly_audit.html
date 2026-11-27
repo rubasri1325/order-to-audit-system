@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Monthly Audit Report</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .audit-container {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .audit-container h1 {
+            text-align: center;
+            color: #243b55;
+        }
+
+        .audit-form {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+
+        .audit-form input,
+        .audit-form select,
+        .audit-form button {
+            padding: 10px;
+            font-size: 15px;
+        }
+
+        .audit-form button {
+            background: #243b55;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .audit-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .audit-table th,
+        .audit-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .audit-table th {
+            background: #243b55;
+            color: white;
+        }
+
+        .undated {
+            margin-top: 25px;
+            padding: 15px;
+            background: #fff3cd;
+            border-radius: 6px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="audit-container">
+
+    <h1>Monthly Audit Report</h1>
+
+    <form method="POST" class="audit-form">
+
+        <label>Year:</label>
+        <input type="number" name="year"
+               value="{{ report.year if report else 2026 }}"
+               min="2000" max="2100" required>
+
+        <label>Month:</label>
+        <select name="month" required>
+            {% for m in range(1, 13) %}
+            <option value="{{ m }}"
+                {% if report and report.month == m %}selected{% endif %}>
+                {{ m }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Generate Report</button>
+
+    </form>
+
+    {% if report %}
+
+    <h2>Report for {{ "%02d"|format(report.month) }}-{{ report.year }}</h2>
+
+    <table class="audit-table">
+        <tr>
+            <th>Report Details</th>
+            <th>Amount / Quantity</th>
+        </tr>
+
+        <tr>
+            <td>Monthly Sales</td>
+            <td>₹ {{ "%.2f"|format(report.sales) }}</td>
+        </tr>
+
+        <tr>
+            <td>Monthly Purchases</td>
+            <td>₹ {{ "%.2f"|format(report.purchases) }}</td>
+        </tr>
+
+        <tr>
+            <td>Production Quantity</td>
+            <td>{{ report.production }}</td>
+        </tr>
+
+        <tr>
+            <td>GST Collected</td>
+            <td>₹ {{ "%.2f"|format(report.gst) }}</td>
+        </tr>
+
+        <tr>
+            <td>Payments Received</td>
+            <td>₹ {{ "%.2f"|format(report.payments) }}</td>
+        </tr>
+
+        <tr>
+            <td>Outstanding Balance</td>
+            <td>₹ {{ "%.2f"|format(report.outstanding) }}</td>
+        </tr>
+    </table>
+
+    <div class="undated">
+        <h3>Undated Records</h3>
+        <p>Purchases: {{ report.undated_purchases }}</p>
+        <p>Production: {{ report.undated_production }}</p>
+    </div>
+
+    {% endif %}
+
+    <a href="{{ url_for('home') }}" class="back-link">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

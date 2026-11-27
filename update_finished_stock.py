@@ -1,15 +1,6 @@
-import sqlite3
 
-connection = sqlite3.connect("database.db")
-cursor = connection.cursor()
+# FINISHED GOODS STOCK UPDATE - TEMPORARILY DISABLED
 
-cursor.execute("""
-        UPDATE products
-        SET stock = stock + 188
-        WHERE name = 'Murukku'
-""")
+print("Finished goods stock update is temporarily disabled.")
+print("Do not run this script until stock is verified.")
 
-connection.commit()
-connection.close()
-
-print("Finished goods stock updated successfully!")

@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment History</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background: #f4f6f9;
+        }
+
+        h1 {
+            color: #263b5e;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #263b5e;
+            color: white;
+        }
+
+        a {
+            color: #263b5e;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Payment History</h1>
+
+    <p>View all customer payments recorded in the system.</p>
+
+    <p>
+        <a href="/payments">← Back to Payment Management</a>
+    </p>
+
+    <table>
+        <tr>
+            <th>Invoice Number</th>
+            <th>Customer</th>
+            <th>Payment Date</th>
+            <th>Amount Paid</th>
+            <th>Payment Method</th>
+        </tr>
+
+        {% for payment in payments %}
+        <tr>
+            <td>{{ payment.invoice_number }}</td>
+            <td>{{ payment.customer_name }}</td>
+            <td>{{ payment.payment_date }}</td>
+            <td>₹{{ "%.2f"|format(payment.amount) }}</td>
+            <td>{{ payment.payment_method }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="5">No payments recorded yet.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>
